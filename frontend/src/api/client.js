@@ -9,7 +9,7 @@ const isLocal = window.location.hostname === 'localhost';
 export const http = axios.create({
   baseURL: isLocal
     ? 'http://localhost:8080/api'
-    : 'https://aapka-backend-domain.up.railway.app/api',
+    : 'https://fullstackfooddelivery-production.up.railway.app/api',
 });
 
 // Attach JWT to every request
