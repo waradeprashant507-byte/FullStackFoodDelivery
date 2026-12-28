@@ -4,8 +4,12 @@ import { BRAND } from '../utils.js';
 
 const USE_MOCK = import.meta.env.VITE_USE_MOCK === 'true';
 
+const isLocal = window.location.hostname === 'localhost';
+
 export const http = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:8080/api',
+  baseURL: isLocal
+    ? 'http://localhost:8080/api'
+    : 'https://aapka-backend-domain.up.railway.app/api',
 });
 
 // Attach JWT to every request
